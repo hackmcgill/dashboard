@@ -52,6 +52,7 @@ import {
   isSponsor,
   userCanAccessHackerPage,
 } from './util';
+import NfcPage from './pages/NFC/[id]';
 // import TravelPage from './pages/Travel';
 
 class App extends React.Component {
@@ -264,8 +265,10 @@ class App extends React.Component {
                     withHackerRedirect(ConfirmAttendancePage, {
                       requiredAuthState: true,
                       AuthVerification: (user: IHacker) =>
-                        user.status === HackerStatus.HACKER_STATUS_ACCEPTED_WAVE1 ||
-                        user.status === HackerStatus.HACKER_STATUS_ACCEPTED_WAVE2 ||
+                        user.status ===
+                          HackerStatus.HACKER_STATUS_ACCEPTED_WAVE1 ||
+                        user.status ===
+                          HackerStatus.HACKER_STATUS_ACCEPTED_WAVE2 ||
                         user.status === HackerStatus.HACKER_STATUS_ACCEPTED,
                     }),
                     {
@@ -408,15 +411,20 @@ class App extends React.Component {
                     withAuthRedirect(
                       withHackerRedirect(TeamCheckinPage, {
                         requiredAuthState: true,
-                        AuthVerification: (hacker: IHacker, settings?: ISetting) =>
+                        AuthVerification: (
+                          hacker: IHacker,
+                          settings?: ISetting
+                        ) =>
                           Boolean(settings?.checkinOpen) &&
-                          hacker.status === HackerStatus.HACKER_STATUS_CHECKED_IN,
+                          hacker.status ===
+                            HackerStatus.HACKER_STATUS_CHECKED_IN,
                       }),
                       {
                         requiredAuthState: true,
                         redirAfterLogin: true,
                         AuthVerification: (user: IAccount) =>
-                          user.confirmed && user.accountType === UserType.HACKER,
+                          user.confirmed &&
+                          user.accountType === UserType.HACKER,
                       }
                     ),
                     { activePage: 'checkin' }
@@ -485,6 +493,20 @@ class App extends React.Component {
                       }
                     ),
                     { activePage: 'sponsor' }
+                  )
+                ),
+                this.props
+              )}
+            />
+            <Route
+              path={FrontendRoute.NFC_PAGE}
+              element={React.createElement(
+                withBackground(
+                  withNavbar(
+                    withAuthRedirect(NfcPage, {
+                      requiredAuthState: true,
+                      redirAfterLogin: true,
+                    })
                   )
                 ),
                 this.props
