@@ -1,12 +1,56 @@
+import { Box } from '@rebass/grid';
 import { useEffect, useState } from 'react';
+import Helmet from 'react-helmet';
 import { useParams } from 'react-router';
-import Settings from '../../api/settings';
 import { toast } from 'react-toastify';
-import Account from '../../api/account';
-import { UserType } from '../../config';
+import { Account, Nfc, Settings } from '../../api';
+import { FrontendRoute, HACKATHON_NAME, UserType } from '../../config';
+import HackerCheckin from '../../features/Checkin/HackerCheckin';
+import {
+  Button,
+  ButtonVariant,
+  H1,
+  LinkDuo,
+  Paragraph,
+} from '../../shared/Elements';
 import WithToasterContainer from '../../shared/HOC/withToaster';
 
+const NfcNotFound: React.FC = () => (
+  <>
+    <Helmet>
+      <title>NFC tag not found | {HACKATHON_NAME}</title>
+    </Helmet>
+
+    <Box
+      width="440px"
+      mx="auto"
+      pt="30px"
+      pb="120px"
+      style={{ maxWidth: '100%' }}
+    >
+      <H1 marginBottom="0">NFC tag not found</H1>
+      <Paragraph>
+        There is no NFC tag associated with this URL. Double-check the link or
+        try scanning the tag again.
+      </Paragraph>
+
+      <LinkDuo to={FrontendRoute.HOME_PAGE}>
+        <Button
+          type="button"
+          variant={ButtonVariant.Secondary}
+          isOutlined={true}
+        >
+          Click to go home
+        </Button>
+      </LinkDuo>
+    </Box>
+  </>
+);
+
 const NfcPage: React.FC = () => {
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isValidNfc, setIsValidNfc] = useState<boolean>(false);
+  const [isAlreadyAssigned, setIsAlreadyAssigned] = useState<boolean>(false);
   const [checkinOpen, setCheckinOpen] = useState<boolean>(false);
   const [accountType, setAccountType] = useState<UserType | null>(null);
 
@@ -14,6 +58,22 @@ const NfcPage: React.FC = () => {
 
   useEffect(() => {
     (async () => {
+      if (!nfcId) {
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const nfcData = await Nfc.get(nfcId);
+        if (nfcData.data.data.accountId) {
+          setIsAlreadyAssigned(true);
+        }
+        setIsValidNfc(true);
+      } catch (error: any) {
+        setIsLoading(false);
+        return;
+      }
+
       try {
         const settings = await Settings.get();
         setCheckinOpen(settings.data.data.checkinOpen);
@@ -24,28 +84,55 @@ const NfcPage: React.FC = () => {
       try {
         const account = await Account.getSelf();
         setAccountType(account.data.data.accountType);
-        toast.success('succ');
       } catch (error) {
         toast.error('Failed to fetch account type information');
       }
+
+      setIsLoading(false);
     })();
-  }, []);
+  }, [nfcId]);
+
+  if (isLoading) {
+    return null;
+  }
+
+  if (!nfcId || !isValidNfc) {
+    return <NfcNotFound />;
+  }
+
+  if (isAlreadyAssigned) {
+    return (
+      <Box
+        width="440px"
+        mx="auto"
+        pt="30px"
+        pb="120px"
+        style={{ maxWidth: '100%' }}
+      >
+        <H1 marginBottom="0">NFC tag already assigned</H1>
+        <Paragraph>
+          This NFC tag has already been assigned to an account. If you believe
+          this is a mistake, please contact the hackathon organizers.
+        </Paragraph>
+
+        <LinkDuo to={FrontendRoute.HOME_PAGE}>
+          <Button
+            type="button"
+            variant={ButtonVariant.Secondary}
+            isOutlined={true}
+          >
+            Click to go home
+          </Button>
+        </LinkDuo>
+      </Box>
+    );
+  }
 
   if (
     (accountType === UserType.STAFF || accountType === UserType.VOLUNTEER) &&
     checkinOpen
   ) {
-    return (
-      <>
-        <h1>{nfcId}</h1>
-        <p>{checkinOpen ? 'Check-in is open' : 'Check-in is closed'}</p>
-        <p>
-          {accountType
-            ? `Account type: ${accountType}`
-            : 'Loading account type...'}
-        </p>
-      </>
-    );
+    return <HackerCheckin nfcId={nfcId} />;
   }
 
   return <h1>{nfcId}</h1>;

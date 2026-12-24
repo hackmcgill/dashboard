@@ -38,6 +38,9 @@ export enum APIRoute {
   // Sponsor routes
   SPONSOR = 'sponsor',
   SPONSOR_SELF = 'sponsor/self',
+  // Nfc routes
+  NFC = 'nfc',
+  NFC_ASSIGN = 'nfc/assign',
 
   TEAM = 'team',
   TEAM_JOIN = 'team/join',
