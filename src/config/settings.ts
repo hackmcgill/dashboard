@@ -4,4 +4,5 @@ export interface ISetting {
   confirmTime: string;
   isRemote: boolean;
   checkinOpen: boolean;
+  registrationOpen: boolean;
 }

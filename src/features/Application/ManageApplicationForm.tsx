@@ -144,6 +144,7 @@ const ManageApplicationForm: React.FunctionComponent<
     confirmTime: new Date().toString(),
     isRemote: false,
     checkinOpen: false,
+    registrationOpen: false,
   });
 
   const getPreviousHackathonOptions = (options: any) => {

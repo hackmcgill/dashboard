@@ -50,8 +50,8 @@ const NfcNotFound: React.FC = () => (
 const NfcPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isValidNfc, setIsValidNfc] = useState<boolean>(false);
-  const [isAlreadyAssigned, setIsAlreadyAssigned] = useState<boolean>(false);
-  const [checkinOpen, setCheckinOpen] = useState<boolean>(false);
+  const [nfcAccountId, setNfcAccountId] = useState<string | null>(null);
+  const [registrationOpen, setRegistrationOpen] = useState<boolean>(false);
   const [accountType, setAccountType] = useState<UserType | null>(null);
 
   const { id: nfcId } = useParams();
@@ -66,7 +66,7 @@ const NfcPage: React.FC = () => {
       try {
         const nfcData = await Nfc.get(nfcId);
         if (nfcData.data.data.accountId) {
-          setIsAlreadyAssigned(true);
+          setNfcAccountId(nfcData.data.data.accountId);
         }
         setIsValidNfc(true);
       } catch (error: any) {
@@ -76,7 +76,7 @@ const NfcPage: React.FC = () => {
 
       try {
         const settings = await Settings.get();
-        setCheckinOpen(settings.data.data.checkinOpen);
+        setRegistrationOpen(settings.data.data.registrationOpen);
       } catch (error) {
         toast.error('Failed to fetch settings');
       }
@@ -100,7 +100,7 @@ const NfcPage: React.FC = () => {
     return <NfcNotFound />;
   }
 
-  if (isAlreadyAssigned) {
+  if (nfcAccountId) {
     return (
       <Box
         width="440px"
@@ -111,8 +111,7 @@ const NfcPage: React.FC = () => {
       >
         <H1 marginBottom="0">NFC tag already assigned</H1>
         <Paragraph>
-          This NFC tag has already been assigned to an account. If you believe
-          this is a mistake, please contact the hackathon organizers.
+          This NFC tag has already been assigned to accountId {nfcAccountId}.
         </Paragraph>
 
         <LinkDuo to={FrontendRoute.HOME_PAGE}>
@@ -130,7 +129,7 @@ const NfcPage: React.FC = () => {
 
   if (
     (accountType === UserType.STAFF || accountType === UserType.VOLUNTEER) &&
-    checkinOpen
+    registrationOpen
   ) {
     return <HackerCheckin nfcId={nfcId} />;
   }

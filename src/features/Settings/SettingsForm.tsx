@@ -19,11 +19,19 @@ const SettingsForm: React.FC<ISettingsFormProps> = (
   const confirmTime = datetime2input(props.settings.confirmTime);
   const isRemote = props.settings.isRemote;
   const checkinOpen = props.settings.checkinOpen;
+  const registrationOpen = props.settings.registrationOpen;
 
   return (
     <Formik
       enableReinitialize={true}
-      initialValues={{ openTime, closeTime, confirmTime, isRemote, checkinOpen }}
+      initialValues={{
+        openTime,
+        closeTime,
+        confirmTime,
+        isRemote,
+        checkinOpen,
+        registrationOpen,
+      }}
       onSubmit={onSubmitFactory(props)}
     >
       {renderForm}
@@ -86,6 +94,14 @@ function renderForm(fp: FormikProps<ISetting>) {
         subtitle="Checked = open, unchecked = closed"
         required={true}
       />
+      <FastField
+        name={'registrationOpen'}
+        label={CONSTANTS.SETTINGS_REGISTRATION_OPEN_LABEL}
+        value={fp.values.registrationOpen}
+        component={FormikElements.Checkbox}
+        subtitle="Checked = open, unchecked = closed (This toggle is used for NFC check-in and registration)"
+        required={true}
+      />
       <SubmitBtn>Update</SubmitBtn>
     </Form>
   );
@@ -101,6 +117,7 @@ function handleSubmit(
     confirmTime: input2datetime(values.confirmTime),
     isRemote: values.isRemote,
     checkinOpen: values.checkinOpen,
+    registrationOpen: values.registrationOpen,
   });
 }
 

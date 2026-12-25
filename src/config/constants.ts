@@ -1,7 +1,8 @@
 // API information
 export const LOCAL_API_URL = 'http://localhost:3000/api';
 export const PROD_API_URL = 'https://api.mchacks.ca/api';
-export const DEV_API_URL = 'https://hacker-api-dev-4d089ae7eedf.herokuapp.com/api';
+export const DEV_API_URL =
+  'https://hacker-api-dev-4d089ae7eedf.herokuapp.com/api';
 
 // Cache information
 export const CACHE_USER_KEY = 'userInfo-v2';
@@ -182,3 +183,5 @@ export const SETTINGS_CLOSE_TIME_LABEL = 'Applications close at:';
 export const SETTINGS_CONFIRM_TIME_LABEL = 'Hacker confirmations close at:';
 export const SETTINGS_IS_REMOTE_LABEL = 'Remote hackathon mode';
 export const SETTINGS_CHECKIN_OPEN_LABEL = 'Open/Close team check-in form';
+export const SETTINGS_REGISTRATION_OPEN_LABEL =
+  'Toggle registration open/closed';
