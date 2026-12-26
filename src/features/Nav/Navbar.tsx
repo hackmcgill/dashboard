@@ -276,6 +276,14 @@ export default class Navbar extends React.Component<
               ) : null}
               {userType === UserType.STAFF ? (
                 <NavLink
+                  href={routes.NFC_ADMIN_PAGE}
+                  className={this.props.activePage === 'nfc' ? 'active' : ''}
+                >
+                  NFC
+                </NavLink>
+              ) : null}
+              {userType === UserType.STAFF ? (
+                <NavLink
                   href={routes.SETTINGS_PAGE}
                   className={
                     this.props.activePage === 'settings' ? 'active' : ''

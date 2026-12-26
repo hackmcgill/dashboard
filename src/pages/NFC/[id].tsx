@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Helmet from 'react-helmet';
 import { useParams } from 'react-router';
 import { toast } from 'react-toastify';
-import { Account, Hacker, Nfc, Settings } from '../../api';
+import { Account, Nfc, Settings } from '../../api';
 import { FrontendRoute, HACKATHON_NAME, UserType } from '../../config';
 import HackerCheckin from '../../features/Checkin/HackerCheckin';
 import {
@@ -14,11 +14,11 @@ import {
   Paragraph,
 } from '../../shared/Elements';
 import WithToasterContainer from '../../shared/HOC/withToaster';
+import { getNfcUrl } from '../../util';
 
 interface INfcHolder {
   accountId: string | null;
   email: string | null;
-  hackerApplicationLink: string | null;
 }
 
 const NfcNotFound: React.FC = () => (
@@ -53,13 +53,12 @@ const NfcNotFound: React.FC = () => (
   </>
 );
 
-const NfcPage: React.FC = () => {
+const NfcTagPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isValidNfc, setIsValidNfc] = useState<boolean>(false);
   const [nfcHolderInfo, setNfcHolderInfo] = useState<INfcHolder>({
     accountId: null,
     email: null,
-    hackerApplicationLink: null,
   });
   const [registrationOpen, setRegistrationOpen] = useState<boolean>(false);
   const [accountType, setAccountType] = useState<UserType | null>(null);
@@ -87,17 +86,10 @@ const NfcPage: React.FC = () => {
         const holder: INfcHolder = {
           accountId,
           email: null,
-          hackerApplicationLink: null,
         };
         try {
           const account = await Account.get(accountId);
           holder.email = account.data.data.email;
-
-          const hacker = await Hacker.getByEmail(account.data.data.email);
-          holder.hackerApplicationLink = FrontendRoute.VIEW_HACKER_PAGE.replace(
-            ':id',
-            hacker.data.data.id
-          );
         } catch (error) {
           toast.error('Failed to fetch NFC holder information');
         }
@@ -142,13 +134,22 @@ const NfcPage: React.FC = () => {
         <H1 marginBottom="0">NFC tag already assigned</H1>
         <Paragraph>
           This NFC tag has already been assigned to{' '}
-          {
-            <LinkDuo to={nfcHolderInfo.hackerApplicationLink || '/'}>
-              {nfcHolderInfo.email ? nfcHolderInfo.email : 'Unknown Email'}
-            </LinkDuo>
-          }
-          .
+          {nfcHolderInfo.email || 'Unknown Email'}.
         </Paragraph>
+
+        {accountType === UserType.STAFF && (
+          <Box mb="10px">
+            <LinkDuo
+              to={`${FrontendRoute.NFC_ADMIN_PAGE}?search=${encodeURIComponent(
+                getNfcUrl(nfcId)
+              )}`}
+            >
+              <Button type="button" variant={ButtonVariant.Primary}>
+                Manage NFC tag
+              </Button>
+            </LinkDuo>
+          </Box>
+        )}
 
         <LinkDuo to={FrontendRoute.HOME_PAGE}>
           <Button
@@ -173,4 +174,4 @@ const NfcPage: React.FC = () => {
   return <h1>{nfcId}</h1>;
 };
 
-export default WithToasterContainer(NfcPage);
+export default WithToasterContainer(NfcTagPage);

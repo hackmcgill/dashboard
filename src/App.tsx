@@ -6,6 +6,7 @@ import ErrorPage from './pages/_error';
 import ConfirmAccountPage from './pages/Account/Confirm';
 import CreateAccountPage from './pages/Account/Create';
 import EditAccountPage from './pages/Account/Edit';
+import NfcAdminPage from './pages/Admin/Nfc';
 import AdminSearchPage from './pages/Admin/Search';
 import SettingsPage from './pages/Admin/Settings';
 import ConfirmAttendancePage from './pages/Application/Confirm';
@@ -52,7 +53,7 @@ import {
   isSponsor,
   userCanAccessHackerPage,
 } from './util';
-import NfcPage from './pages/NFC/[id]';
+import NfcTagPage from './pages/NFC/[id]';
 // import TravelPage from './pages/Travel';
 
 class App extends React.Component {
@@ -499,11 +500,28 @@ class App extends React.Component {
               )}
             />
             <Route
+              path={FrontendRoute.NFC_ADMIN_PAGE}
+              element={React.createElement(
+                withBackground(
+                  withNavbar(
+                    withAuthRedirect(NfcAdminPage, {
+                      requiredAuthState: true,
+                      redirAfterLogin: true,
+                      AuthVerification: (user: IAccount) =>
+                        user.confirmed && user.accountType === UserType.STAFF,
+                    }),
+                    { activePage: 'nfc' }
+                  )
+                ),
+                this.props
+              )}
+            />
+            <Route
               path={FrontendRoute.NFC_PAGE}
               element={React.createElement(
                 withBackground(
                   withNavbar(
-                    withAuthRedirect(NfcPage, {
+                    withAuthRedirect(NfcTagPage, {
                       requiredAuthState: true,
                       redirAfterLogin: true,
                     })

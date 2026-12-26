@@ -1,9 +1,12 @@
-import { APIRoute } from '../config';
+import { AxiosPromise } from 'axios';
+import { APIRoute, INfcLink } from '../config';
 import API from './api';
+import APIResponse from './APIResponse';
 
 class NfcAPI {
   constructor() {
     API.createEntity(APIRoute.NFC_ASSIGN);
+    API.createEntity(APIRoute.NFC_UNASSIGN);
     API.createEntity(APIRoute.NFC);
   }
 
@@ -21,11 +24,38 @@ class NfcAPI {
    * @param {String} nfcId The id of the NFC tag to be assigned
    * @param {String} accountId The id of the account to which the NFC tag should be assigned
    */
-  public async assign(nfcId: string, accountId: string): Promise<void> {
+  public async assignByAccountId(
+    nfcId: string,
+    accountId: string
+  ): Promise<void> {
     await API.getEndpoint(APIRoute.NFC_ASSIGN).patch(
       { id: nfcId },
       { accountId }
     );
+  }
+
+  /**
+   * Get all NFC tags, along with the email of the account each is assigned to.
+   */
+  public getAll(): AxiosPromise<APIResponse<INfcLink[]>> {
+    return API.getEndpoint(APIRoute.NFC).getAll();
+  }
+
+  /**
+   * Assigns an NFC ID to the account with the given email.
+   * @param {String} nfcId The id of the NFC tag to be assigned
+   * @param {String} email The email of the account to which the NFC tag should be assigned
+   */
+  public async assignByEmail(nfcId: string, email: string): Promise<void> {
+    await API.getEndpoint(APIRoute.NFC_ASSIGN).patch({ id: nfcId }, { email });
+  }
+
+  /**
+   * Unassigns an NFC ID from its account.
+   * @param {String} nfcId The id of the NFC tag to be unassigned
+   */
+  public async unassign(nfcId: string): Promise<void> {
+    await API.getEndpoint(APIRoute.NFC_UNASSIGN).patch({ id: nfcId }, {});
   }
 }
 

@@ -9,18 +9,16 @@ import * as React from 'react';
 import { object, string } from 'yup';
 
 import { EMAIL_LABEL } from '../../config';
-import { Form, SubmitBtn } from '../../shared/Form';
-import {
-  Error as ErrorComponent,
-  Input,
-} from '../../shared/Form/FormikElements';
+import { Form, SubmitBtn } from '.';
+import { Error as ErrorComponent, Input } from './FormikElements';
 
-interface IEmailProps {
+interface IEmailFormProps {
   onSubmit: (email: string) => void;
+  submitLabel: string;
 }
 
-export const Email: React.FunctionComponent<IEmailProps> = (
-  props: IEmailProps
+export const EmailForm: React.FunctionComponent<IEmailFormProps> = (
+  props: IEmailFormProps
 ) => {
   return (
     <Formik
@@ -28,14 +26,14 @@ export const Email: React.FunctionComponent<IEmailProps> = (
       onSubmit={handleSubmitFactory(props)}
       validationSchema={getValidationSchema()}
     >
-      {renderFormik}
+      {(fp: FormikProps<any>) => renderFormik(fp, props.submitLabel)}
     </Formik>
   );
 };
 
 function handleSubmitFactory({
   onSubmit,
-}: IEmailProps): (
+}: IEmailFormProps): (
   values: FormikValues,
   { setSubmitting }: FormikProps<any>
 ) => Promise<void> {
@@ -45,7 +43,7 @@ function handleSubmitFactory({
   };
 }
 
-function renderFormik(fp: FormikProps<any>) {
+function renderFormik(fp: FormikProps<any>, submitLabel: string) {
   return (
     <Form onSubmit={fp.handleSubmit}>
       <FastField
@@ -57,7 +55,7 @@ function renderFormik(fp: FormikProps<any>) {
       />
       <ErrorMessage component={ErrorComponent} name="email" />
       <SubmitBtn isLoading={fp.isSubmitting} disabled={fp.isSubmitting}>
-        Check in
+        {submitLabel}
       </SubmitBtn>
     </Form>
   );
@@ -68,3 +66,5 @@ function getValidationSchema() {
     email: string().required('Required').email('Must be a valid email'),
   });
 }
+
+export default EmailForm;

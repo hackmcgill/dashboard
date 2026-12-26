@@ -3,9 +3,9 @@ import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { Account, Hacker, Nfc } from '../../api';
 import { FrontendRoute } from '../../config';
-import { Email } from './Email';
 import { Reader } from './Reader';
 import { H1, MaxWidthBox } from '../../shared/Elements';
+import { EmailForm } from '../../shared/Form/EmailForm';
 import ValidationErrorGenerator from '../../shared/Form/validationErrorGenerator';
 import theme from '../../shared/Styles/theme';
 import { generateHackPass } from '../../util';
@@ -37,7 +37,7 @@ const HackerCheckin: React.FC<IHackerCheckinProps> = ({ nfcId }) => {
 
       if (nfcId) {
         const accountId = (await Hacker.get(id)).data.data.accountId;
-        await Nfc.assign(nfcId, accountId.toString());
+        await Nfc.assignByAccountId(nfcId, accountId.toString());
       }
 
       toast.success(
@@ -168,7 +168,7 @@ const HackerCheckin: React.FC<IHackerCheckinProps> = ({ nfcId }) => {
               By Email:
             </H1>
             <Box alignSelf={'center'}>
-              <Email onSubmit={handleEmail} />
+              <EmailForm onSubmit={handleEmail} submitLabel="Check in" />
             </Box>
           </MaxWidthBox>
         </Flex>
