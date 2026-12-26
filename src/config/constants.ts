@@ -185,3 +185,12 @@ export const SETTINGS_IS_REMOTE_LABEL = 'Remote hackathon mode';
 export const SETTINGS_CHECKIN_OPEN_LABEL = 'Open/Close team check-in form';
 export const SETTINGS_REGISTRATION_OPEN_LABEL =
   'Toggle registration open/closed';
+export const SETTINGS_CURRENT_MEAL_LABEL = 'Meal being served:';
+
+export const MEALS = [
+  'Saturday Breakfast',
+  'Saturday Lunch',
+  'Saturday Dinner',
+  'Sunday Breakfast',
+  'Sunday Lunch',
+];

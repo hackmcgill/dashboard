@@ -20,6 +20,7 @@ const SettingsForm: React.FC<ISettingsFormProps> = (
   const isRemote = props.settings.isRemote;
   const checkinOpen = props.settings.checkinOpen;
   const registrationOpen = props.settings.registrationOpen;
+  const currentMeal = props.settings.currentMeal || '';
 
   return (
     <Formik
@@ -31,6 +32,7 @@ const SettingsForm: React.FC<ISettingsFormProps> = (
         isRemote,
         checkinOpen,
         registrationOpen,
+        currentMeal,
       }}
       onSubmit={onSubmitFactory(props)}
     >
@@ -102,6 +104,19 @@ function renderForm(fp: FormikProps<ISetting>) {
         subtitle="Checked = open, unchecked = closed (This toggle is used for NFC check-in and registration)"
         required={true}
       />
+      <FastField
+        name={'currentMeal'}
+        label={CONSTANTS.SETTINGS_CURRENT_MEAL_LABEL}
+        value={fp.values.currentMeal}
+        component={FormikElements.Select}
+        options={[
+          { label: 'None', value: '' },
+          ...CONSTANTS.MEALS.map((meal) => ({ label: meal, value: meal })),
+        ]}
+        placeholder="None"
+        text="Scanned NFC tags are tracked for this meal"
+        required={true}
+      />
       <SubmitBtn>Update</SubmitBtn>
     </Form>
   );
@@ -118,6 +133,7 @@ function handleSubmit(
     isRemote: values.isRemote,
     checkinOpen: values.checkinOpen,
     registrationOpen: values.registrationOpen,
+    currentMeal: values.currentMeal,
   });
 }
 

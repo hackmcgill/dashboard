@@ -5,4 +5,5 @@ export interface ISetting {
   isRemote: boolean;
   checkinOpen: boolean;
   registrationOpen: boolean;
+  currentMeal?: string;
 }
