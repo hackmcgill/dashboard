@@ -41,6 +41,7 @@ export enum APIRoute {
   // Nfc routes
   NFC = 'nfc',
   NFC_ASSIGN = 'nfc/assign',
+  NFC_MEAL = 'nfc/meal',
   NFC_UNASSIGN = 'nfc/unassign',
 
   TEAM = 'team',

@@ -7,6 +7,7 @@ class NfcAPI {
   constructor() {
     API.createEntity(APIRoute.NFC_ASSIGN);
     API.createEntity(APIRoute.NFC_UNASSIGN);
+    API.createEntity(APIRoute.NFC_MEAL);
     API.createEntity(APIRoute.NFC);
   }
 
@@ -56,6 +57,15 @@ class NfcAPI {
    */
   public async unassign(nfcId: string): Promise<void> {
     await API.getEndpoint(APIRoute.NFC_UNASSIGN).patch({ id: nfcId }, {});
+  }
+
+  /**
+   * Tracks the meal currently being served for the account that an NFC tag is assigned to.
+   * @param {String} nfcId The id of the NFC tag
+   * @returns The name of the meal that was tracked
+   */
+  public trackMeal(nfcId: string): AxiosPromise<APIResponse<{ meal: string }>> {
+    return API.getEndpoint(APIRoute.NFC_MEAL).create({}, { subURL: nfcId });
   }
 }
 

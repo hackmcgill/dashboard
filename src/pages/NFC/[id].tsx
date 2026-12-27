@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import { Account, Nfc, Settings } from '../../api';
 import { FrontendRoute, HACKATHON_NAME, UserType } from '../../config';
 import HackerCheckin from '../../features/Checkin/HackerCheckin';
+import TrackMeal from '../../features/Nfc/TrackMeal';
 import {
   Button,
   ButtonVariant,
@@ -61,6 +62,7 @@ const NfcTagPage: React.FC = () => {
     email: null,
   });
   const [registrationOpen, setRegistrationOpen] = useState<boolean>(false);
+  const [currentMeal, setCurrentMeal] = useState<string>('');
   const [accountType, setAccountType] = useState<UserType | null>(null);
 
   const { id: nfcId } = useParams();
@@ -82,6 +84,15 @@ const NfcTagPage: React.FC = () => {
         return;
       }
 
+      let userType: UserType | null = null;
+      try {
+        const account = await Account.getSelf();
+        userType = account.data.data.accountType as UserType;
+        setAccountType(userType);
+      } catch (error) {
+        toast.error('Failed to fetch account type information');
+      }
+
       if (accountId) {
         const holder: INfcHolder = {
           accountId,
@@ -99,15 +110,9 @@ const NfcTagPage: React.FC = () => {
       try {
         const settings = await Settings.get();
         setRegistrationOpen(settings.data.data.registrationOpen);
+        setCurrentMeal(settings.data.data.currentMeal || '');
       } catch (error) {
         toast.error('Failed to fetch settings');
-      }
-
-      try {
-        const account = await Account.getSelf();
-        setAccountType(account.data.data.accountType);
-      } catch (error) {
-        toast.error('Failed to fetch account type information');
       }
 
       setIsLoading(false);
@@ -122,6 +127,33 @@ const NfcTagPage: React.FC = () => {
     return <NfcNotFound />;
   }
 
+  if (
+    nfcHolderInfo.accountId &&
+    currentMeal &&
+    accountType === UserType.VOLUNTEER
+  ) {
+    return (
+      <Box
+        width="440px"
+        mx="auto"
+        pt="30px"
+        pb="120px"
+        style={{ maxWidth: '100%' }}
+      >
+        <TrackMeal
+          key={nfcId}
+          nfcId={nfcId}
+          meal={currentMeal}
+          isAutomatic={true}
+        />
+      </Box>
+    );
+  }
+
+  // Staff also open tags to manage them, so they confirm before a meal is tracked
+  const canTrackMeals =
+    accountType === UserType.STAFF || accountType === UserType.HACKBOARD;
+
   if (nfcHolderInfo.accountId) {
     return (
       <Box
@@ -133,9 +165,18 @@ const NfcTagPage: React.FC = () => {
       >
         <H1 marginBottom="0">NFC tag already assigned</H1>
         <Paragraph>
-          This NFC tag has already been assigned to{' '}
-          {nfcHolderInfo.email || 'Unknown Email'}.
+          This NFC tag has already been assigned
+          {nfcHolderInfo.email && ` to ${nfcHolderInfo.email}`}.
         </Paragraph>
+
+        {canTrackMeals && currentMeal && (
+          <TrackMeal
+            key={nfcId}
+            nfcId={nfcId}
+            meal={currentMeal}
+            isAutomatic={false}
+          />
+        )}
 
         {accountType === UserType.STAFF && (
           <Box mb="10px">
@@ -171,7 +212,21 @@ const NfcTagPage: React.FC = () => {
     return <HackerCheckin nfcId={nfcId} />;
   }
 
-  return <h1>{nfcId}</h1>;
+  return (
+    <Box
+      width="440px"
+      mx="auto"
+      pt="30px"
+      pb="120px"
+      style={{ maxWidth: '100%' }}
+    >
+      <H1 marginBottom="0">NFC tag not assigned</H1>
+      <Paragraph>
+        This NFC tag has not been assigned to anyone yet. Please visit the
+        check-in desk.
+      </Paragraph>
+    </Box>
+  );
 };
 
 export default WithToasterContainer(NfcTagPage);
