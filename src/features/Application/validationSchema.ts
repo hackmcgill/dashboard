@@ -1,4 +1,5 @@
 import { array, boolean, mixed, number, object, string } from 'yup';
+import { linkedInSchema } from '../Account/validationSchema';
 
 const getValidationSchema = (isCreate: boolean, pageNumber: number) => {
   const resumeSchema = isCreate
@@ -51,12 +52,6 @@ const getValidationSchema = (isCreate: boolean, pageNumber: number) => {
                     message: 'Must be a valid Dribbble URL',
                     excludeEmptyString: true,
                   }),
-                linkedIn: string()
-                  .url('Must be a valid URL')
-                  .matches(/linkedin.com\/in\/\w+/, {
-                    message: 'Must be a valid LinkedIn URL',
-                    excludeEmptyString: true,
-                  }),
                 personal: string().url('Must be a valid URL'),
                 other: string().url('Must be a valid URL'),
               }),
@@ -70,6 +65,7 @@ const getValidationSchema = (isCreate: boolean, pageNumber: number) => {
             }),
           }),
         }),
+        linkedIn: linkedInSchema,
         resume: resumeSchema
           .test(
             'fileSize',
@@ -109,12 +105,6 @@ const getValidationSchema = (isCreate: boolean, pageNumber: number) => {
                   .url('Must be a valid URL')
                   .matches(/dribbble.com\/\w+/, {
                     message: 'Must be a valid Dribbble URL',
-                    excludeEmptyString: true,
-                  }),
-                linkedIn: string()
-                  .url('Must be a valid URL')
-                  .matches(/linkedin.com\/in\/\w+/, {
-                    message: 'Must be a valid LinkedIn URL',
                     excludeEmptyString: true,
                   }),
                 personal: string().url('Must be a valid URL'),
@@ -195,12 +185,6 @@ const getValidationSchema = (isCreate: boolean, pageNumber: number) => {
                   .url('Must be a valid URL')
                   .matches(/dribbble.com\/\w+/, {
                     message: 'Must be a valid Dribbble URL',
-                    excludeEmptyString: true,
-                  }),
-                linkedIn: string()
-                  .url('Must be a valid URL')
-                  .matches(/linkedin.com\/in\/\w+/, {
-                    message: 'Must be a valid LinkedIn URL',
                     excludeEmptyString: true,
                   }),
                 personal: string().url('Must be a valid URL'),
@@ -292,12 +276,6 @@ const getValidationSchema = (isCreate: boolean, pageNumber: number) => {
                   .url('Must be a valid URL')
                   .matches(/dribbble.com\/\w+/, {
                     message: 'Must be a valid Dribbble URL',
-                    excludeEmptyString: true,
-                  }),
-                linkedIn: string()
-                  .url('Must be a valid URL')
-                  .matches(/linkedin.com\/in\/\w+/, {
-                    message: 'Must be a valid LinkedIn URL',
                     excludeEmptyString: true,
                   }),
                 personal: string().url('Must be a valid URL'),

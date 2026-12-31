@@ -81,6 +81,7 @@ const ManageAccountForm: React.FC<IManageAccountProps> = (props) => {
     lastName: '',
     password: getNestedAttr(props, ['location', 'state', 'password']) || '',
     phoneNumber: '',
+    linkedIn: '',
     pronoun: [],
     gender: '',
     dietaryRestrictions: [],
@@ -135,6 +136,7 @@ const ManageAccountForm: React.FC<IManageAccountProps> = (props) => {
     lastName: values.lastName,
     password: values.password,
     phoneNumber: values.phoneNumber,
+    linkedIn: values.linkedIn.trim(),
     pronoun: normalizePronoun(values.pronoun),
     gender: values.gender,
     dietaryRestrictions: settings.isRemote
@@ -314,6 +316,17 @@ const ManageAccountForm: React.FC<IManageAccountProps> = (props) => {
       )}
 
       <FastField
+        name={'linkedIn'}
+        inputType="url"
+        component={FormikElements.Input}
+        label={CONSTANTS.LINKEDIN_LINK_LABEL}
+        placeholder={CONSTANTS.LINKEDIN_LINK_PLACEHOLDER}
+        value={fp.values.linkedIn}
+        showOptionalLabel={true}
+      />
+      <ErrorMessage component={FormikElements.Error} name="linkedIn" />
+
+      <FastField
         component={FormikElements.Select}
         creatable={true}
         label={CONSTANTS.GENDER_LABEL}
@@ -376,6 +389,7 @@ const ManageAccountForm: React.FC<IManageAccountProps> = (props) => {
       gender: accountDetails.gender,
       dietaryRestrictions: accountDetails.dietaryRestrictions,
       phoneNumber: accountDetails.phoneNumber,
+      linkedIn: accountDetails.linkedIn || '',
       age: accountDetails.age,
     };
   };

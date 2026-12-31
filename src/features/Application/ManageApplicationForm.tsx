@@ -25,6 +25,7 @@ import {
   FrontendRoute,
   HackerStatus,
   HackerReviewerStatus,
+  IAccount,
   IEthnicity,
   IHacker,
   ISetting,
@@ -82,6 +83,10 @@ const ManageApplicationForm: React.FunctionComponent<
   // Hacker's resume
   const [resume, setResume] = useState<File | null>(null);
 
+  // LinkedIn URL from the hacker's profile. It is saved on their account rather than
+  // on the application. Undefined if the account could not be loaded.
+  const [linkedIn, setLinkedIn] = useState<string | undefined>();
+
   // Hacker's application data
   const [hackerDetails, setHackerDetails] = useState<IHacker>({
     id: '',
@@ -104,7 +109,6 @@ const ManageApplicationForm: React.FunctionComponent<
           resume: '',
           github: '',
           dribbble: '',
-          linkedIn: '',
           personal: '',
           other: '',
         },
@@ -172,11 +176,26 @@ const ManageApplicationForm: React.FunctionComponent<
         }
       }
 
+      let profileLinkedIn: string | undefined;
+      try {
+        const response = await Account.getSelf(true);
+        profileLinkedIn = response.data.data.linkedIn || '';
+      } catch (e: any) {
+        if (e && e.data) {
+          ValidationErrorGenerator(e.data);
+        }
+      }
+
       // If hacker's application already exists, fetch it
       if (props.mode === ManageApplicationModes.EDIT) {
         try {
           const response = await Hacker.getSelf();
           setHackerDetails(response.data.data);
+          // Older applications stored the LinkedIn URL themselves
+          if (profileLinkedIn === '') {
+            profileLinkedIn =
+              response.data.data.application.general.URL.linkedIn || '';
+          }
         } catch (e: any) {
           // If failed, probably because hacker hasn't created application before
           if (e && e.data) {
@@ -184,6 +203,8 @@ const ManageApplicationForm: React.FunctionComponent<
           }
         }
       }
+
+      setLinkedIn(profileLinkedIn);
 
       // Hacker data has been loaded, record that loading is finished
       setIsLoaded(true);
@@ -411,17 +432,17 @@ const ManageApplicationForm: React.FunctionComponent<
 
               <div>
                 <FastField
-                  name={'hacker.application.general.URL.linkedIn'}
+                  name={'linkedIn'}
                   inputType="url"
                   component={FormikElements.Input}
                   label={CONSTANTS.LINKEDIN_LINK_LABEL}
                   placeholder={CONSTANTS.LINKEDIN_LINK_PLACEHOLDER}
-                  value={fp.values.hacker.application.general.URL.linkedIn}
+                  value={fp.values.linkedIn}
                   showOptionalLabel={true}
                 />
                 <ErrorMessage
                   component={FormikElements.Error}
-                  name="hacker.application.general.URL.linkedIn"
+                  name="linkedIn"
                 />
               </div>
 
@@ -1113,9 +1134,7 @@ const ManageApplicationForm: React.FunctionComponent<
             </div>
             <div className="field">
               <div className="name">{CONSTANTS.LINKEDIN_LINK_LABEL}</div>
-              <div className="value">
-                {hackerDetails.application.general.URL.linkedIn || 'N/A'}
-              </div>
+              <div className="value">{linkedIn || 'N/A'}</div>
             </div>
             <div className="field">
               <div className="name">{CONSTANTS.GITHUB_LINK_LABEL}</div>
@@ -1382,6 +1401,7 @@ const ManageApplicationForm: React.FunctionComponent<
 
     setPageNumber(values.pageNumber - 1);
     setHackerDetails(app);
+    setLinkedIn(values.linkedIn?.trim());
 
     if (resume !== values.resume && values.resume) {
       setResume(values.resume);
@@ -1412,6 +1432,7 @@ const ManageApplicationForm: React.FunctionComponent<
     }
     setPageNumber(values.pageNumber + 1);
     setHackerDetails(app);
+    setLinkedIn(values.linkedIn?.trim());
 
     if (resume !== values.resume && values.resume) {
       setResume(values.resume);
@@ -1462,6 +1483,30 @@ const ManageApplicationForm: React.FunctionComponent<
   };
 
   /**
+   * Saves the LinkedIn URL to the hacker's profile, and removes any copy left on an older application.
+   * @param values the formik values
+   * @param account the hacker's account
+   * @param application the application that is about to be submitted
+   */
+  const saveLinkedIn = async (
+    values: any,
+    account: IAccount,
+    application: IHacker
+  ) => {
+    if (values.linkedIn === undefined) {
+      return;
+    }
+    const newLinkedIn = values.linkedIn.trim();
+    if (newLinkedIn !== (account.linkedIn || '')) {
+      await Account.update({
+        id: account.id,
+        linkedIn: newLinkedIn,
+      } as IAccount);
+    }
+    delete application.application.general.URL.linkedIn;
+  };
+
+  /**
    * Handles the creation of the application.
    * @param values the formik values
    * @param actions the formik actions
@@ -1475,6 +1520,7 @@ const ManageApplicationForm: React.FunctionComponent<
     }
     const account = acctResponse.data.data;
     const application = convertFormikToHacker(values, account.id);
+    await saveLinkedIn(values, account, application);
     const hackerResponse = await Hacker.create(application);
     if (hackerResponse.status !== 200) {
       console.error('Error while creating application');
@@ -1508,6 +1554,7 @@ const ManageApplicationForm: React.FunctionComponent<
     const hackerId = hackerDetails.id;
     // convert the formik values to the application object.
     const application = convertFormikToHacker(values, account.id, hackerId);
+    await saveLinkedIn(values, account, application);
     const hackerResponse = await Hacker.update(application);
 
     if (hackerResponse.status !== 200) {
@@ -1550,6 +1597,7 @@ const ManageApplicationForm: React.FunctionComponent<
         initialValues={{
           hacker: hackerDetails,
           resume: resume || undefined,
+          linkedIn,
           pageNumber,
         }}
         onSubmit={handleSubmit}

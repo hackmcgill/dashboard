@@ -19,6 +19,8 @@ export interface IAccount {
   password: string;
   // The user's phone number
   phoneNumber: string;
+  // The user's LinkedIn profile URL
+  linkedIn?: string;
   // The user's age
   age?: string;
   // The user's birthdate

@@ -671,7 +671,7 @@ class SearchContainer extends React.Component<{}, ISearchState> {
       });
       headers.push({
         label: CONSTANTS.LINKEDIN_LINK_LABEL,
-        key: 'application.general.URL.linkedin',
+        key: 'accountId.linkedIn',
       });
       headers.push({
         label: CONSTANTS.OTHER_LINK_LABEL,
@@ -758,6 +758,11 @@ class SearchContainer extends React.Component<{}, ISearchState> {
           value = getNestedAttr(result.hacker, nestedAttr);
         } else {
           value = (result.hacker as any)[header.key];
+        }
+
+        // Older applications stored the LinkedIn URL instead of the account (All McHacks 14 hacker application)
+        if (header.key === 'accountId.linkedIn' && !value) {
+          value = result.hacker.application.general.URL.linkedIn;
         }
 
         // Handle null/undefined, arrays, and coerce to string
