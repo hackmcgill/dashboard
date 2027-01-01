@@ -39,6 +39,7 @@ const theme: DefaultTheme = {
   },
   screens: {
     smUp: '768px',
+    navUp: '860px',
     mdUp: '992px',
     lgUp: '1200px',
   },

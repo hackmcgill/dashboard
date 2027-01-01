@@ -33,6 +33,7 @@ declare module 'styled-components' {
     inputBorderRadius: string;
     screens: {
       smUp: string;
+      navUp: string;
       mdUp: string;
       lgUp: string;
     };

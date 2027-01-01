@@ -51,7 +51,7 @@ export const GlobalStyles = createGlobalStyle`
     z-index: 100000;
   }
 
-  @media screen and (min-width: ${(props) => props.theme.screens.smUp}) {
+  @media screen and (min-width: ${(props) => props.theme.screens.navUp}) {
     .bm-burger-button, .bm-menu-wrap {
         display: none;
     }

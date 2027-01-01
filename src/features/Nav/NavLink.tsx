@@ -13,7 +13,7 @@ export const NavLink = styled.a`
     background: transparent;
   }
 
-  @media only screen and (min-width: ${(props) => props.theme.screens.smUp}) {
+  @media only screen and (min-width: ${(props) => props.theme.screens.navUp}) {
     margin-right: 2rem;
     margin-top: 1px;
   }

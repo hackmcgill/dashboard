@@ -8,7 +8,7 @@ export const Links = styled.div`
   right: 0;
   display: none;
 
-  @media only screen and (min-width: ${(props) => props.theme.screens.smUp}) {
+  @media only screen and (min-width: ${(props) => props.theme.screens.navUp}) {
     display: flex;
   }
 `;
