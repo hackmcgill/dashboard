@@ -438,7 +438,10 @@ const SingleHackerView: React.FC<IHackerViewProps> = (props) => {
             />
             <SHLink
               label="LinkedIn"
-              link={hackerDetails.application.general.URL.linkedIn}
+              link={
+                account.linkedIn ||
+                hackerDetails.application.general.URL.linkedIn
+              }
             />
             <SHLink
               label="Website"

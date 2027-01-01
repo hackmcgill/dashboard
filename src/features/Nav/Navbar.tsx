@@ -310,7 +310,7 @@ export default class Navbar extends React.Component<
           {(!loggedIn || !confirmed) && <SocialMediaBar />}
           {CTAButton}
         </Links>
-        <Menu isOpen={true} styles={Burger}>
+        <Menu right styles={Burger}>
           {loggedIn && confirmed && NavItems()}
           {CTAButton}
         </Menu>

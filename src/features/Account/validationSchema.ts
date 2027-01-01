@@ -1,5 +1,13 @@
 import { array, number, object, string } from 'yup';
 
+// Also used by the application form, which edits the same profile field
+export const linkedInSchema = string()
+  .url('Must be a valid URL')
+  .matches(/linkedin.com\/in\/\w+/, {
+    message: 'Must be a valid LinkedIn URL',
+    excludeEmptyString: true,
+  });
+
 const getValidationSchema = (isCreate: boolean) => {
   const password = isCreate
     ? string().min(6, 'Must be at least 6 characters').required('Required')
@@ -28,6 +36,7 @@ const getValidationSchema = (isCreate: boolean) => {
         return parsedValue.length > 10 && parsedValue.length < 14;
       }
     ),
+    linkedIn: linkedInSchema,
     age: number()
       .required('Required')
       .min(0, 'Age must be a positive number') // Minimum age
