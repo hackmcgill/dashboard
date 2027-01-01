@@ -51,7 +51,7 @@ export const Burger = {
     top: '8em',
     buttom: '8em',
     display: 'grid',
-    height: '250px',
+    height: '300px',
     textAlign: 'center',
     fontSize: '24px',
     marginTop: '60px',
