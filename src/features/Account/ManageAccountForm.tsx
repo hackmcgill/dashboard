@@ -66,6 +66,7 @@ const ManageAccountForm: React.FC<IManageAccountProps> = (props) => {
     confirmTime: new Date().toString(),
     isRemote: false,
     checkinOpen: false,
+    registrationOpen: false,
   });
 
   // Track the details of the account that is either being created or updated

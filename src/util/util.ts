@@ -1,4 +1,5 @@
 import QueryString from 'query-string';
+import { FrontendRoute } from '../config/frontendRoutes';
 
 function padStart(padNum: number, padValue: string, value: string): string {
   if (value.length < padNum) {
@@ -137,9 +138,18 @@ function normalizePronoun(pronoun: unknown): string[] {
   return typeof pronoun === 'string' && pronoun.length > 0 ? [pronoun] : [];
 }
 
+/**
+ * Get the URL stored on an NFC tag.
+ * @param id the id of the NFC tag
+ */
+function getNfcUrl(id: string): string {
+  return window.location.origin + FrontendRoute.NFC_PAGE.replace(':id', id);
+}
+
 export {
   padStart,
   getNestedAttr,
+  getNfcUrl,
   getOptionsFromEnum,
   getValueFromQuery,
   input2date,

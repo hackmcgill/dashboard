@@ -20,6 +20,8 @@ export enum FrontendRoute {
   SPONSOR_SEARCH_PAGE = '/sponsor/search',
   SPONSOR_ONBOARDING_PAGE = '/sponsor/onboarding',
   TEAM_PAGE = '/team',
+  NFC_ADMIN_PAGE = '/nfc',
+  NFC_PAGE = '/nfc/:id',
   // TRAVEL_PAGE = '/travel',
 
   CREATE_SPONSOR_PAGE = '/sponsor/create',

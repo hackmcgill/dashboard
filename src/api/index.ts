@@ -10,3 +10,4 @@ export * from './search';
 export * from './settings';
 export * from './sponsor';
 export * from './emails';
+export * from './nfc';

@@ -14,6 +14,7 @@ export * from './hackerReviewerStatus';
 export * from './inviteInfo';
 export * from './jobInterests';
 export * from './majors';
+export * from './nfcLink';
 export * from './pronouns';
 export * from './resumeResponse';
 export * from './schools';

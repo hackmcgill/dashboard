@@ -18,6 +18,7 @@ const SettingsPage: React.FC = () => {
     confirmTime: new Date().toISOString(),
     isRemote: false,
     checkinOpen: false,
+    registrationOpen: false,
   });
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [hasPermission, setHasPermission] = useState<boolean>(false);

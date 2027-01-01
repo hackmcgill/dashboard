@@ -35,6 +35,7 @@ class StatusCTAContainer extends React.Component<
         confirmTime: new Date().toString(),
         isRemote: false,
         checkinOpen: false,
+        registrationOpen: false,
       },
       isModalOpen: false,
     };
