@@ -206,7 +206,7 @@ const NfcTagPage: React.FC = () => {
   }
 
   if (
-    (accountType === UserType.STAFF || accountType === UserType.VOLUNTEER) &&
+    (accountType === UserType.STAFF) &&
     registrationOpen
   ) {
     return <HackerCheckin nfcId={nfcId} />;

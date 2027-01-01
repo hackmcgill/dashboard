@@ -395,8 +395,7 @@ class App extends React.Component {
                       requiredAuthState: true,
                       AuthVerification: (user: IAccount) =>
                         user.confirmed &&
-                        (user.accountType === UserType.STAFF ||
-                          user.accountType === UserType.VOLUNTEER),
+                        (user.accountType === UserType.STAFF),
                     }),
                     { activePage: 'checkin' }
                   )
