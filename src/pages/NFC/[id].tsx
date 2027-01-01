@@ -98,11 +98,13 @@ const NfcTagPage: React.FC = () => {
           accountId,
           email: null,
         };
-        try {
-          const account = await Account.get(accountId);
-          holder.email = account.data.data.email;
-        } catch (error) {
-          toast.error('Failed to fetch NFC holder information');
+        if (userType !== UserType.VOLUNTEER) {
+          try {
+            const account = await Account.get(accountId);
+            holder.email = account.data.data.email;
+          } catch (error) {
+            toast.error('Failed to fetch NFC holder information');
+          }
         }
         setNfcHolderInfo(holder);
       }
