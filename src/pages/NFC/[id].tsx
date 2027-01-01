@@ -132,7 +132,7 @@ const NfcTagPage: React.FC = () => {
   if (
     nfcHolderInfo.accountId &&
     currentMeal &&
-    accountType === UserType.VOLUNTEER
+    accountType === UserType.VOLUNTEER || accountType === UserType.HACKBOARD
   ) {
     return (
       <Box
@@ -154,7 +154,7 @@ const NfcTagPage: React.FC = () => {
 
   // Staff also open tags to manage them, so they confirm before a meal is tracked
   const canTrackMeals =
-    accountType === UserType.STAFF || accountType === UserType.HACKBOARD;
+    accountType === UserType.STAFF;
 
   if (nfcHolderInfo.accountId) {
     return (
